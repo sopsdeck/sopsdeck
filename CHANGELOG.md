@@ -10,6 +10,7 @@ All notable user-facing changes are listed here. Versioning is [Epoch SemVer](do
 
 ### Fixed
 
+- Pasting a multi-line value such as a PEM private key keeps it whole instead of reading base64 lines as `KEY=value` pairs; pasting into a value field always fills that field.
 - `set KEY VALUE` uses the project’s default dotenv file instead of passing the command to upstream SOPS.
 
 ## 0.3.2 - 2026-11-22
