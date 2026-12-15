@@ -304,6 +304,12 @@ function onEditorPaste(event) {
   const text = event.clipboardData?.getData('text/plain') ?? '';
   if (!text.trim()) return;
 
+  if (target instanceof HTMLElement && target.dataset.testid === 'key-value') {
+    event.preventDefault();
+    applyLoneToFocused(target, text);
+    return;
+  }
+
   try {
     const pairs = parsePastePayload(text);
     if (Object.keys(pairs).length === 0) return;
@@ -318,11 +324,6 @@ function onEditorPaste(event) {
     }
 
     event.preventDefault();
-    if (target?.dataset?.testid === 'key-value') {
-      applyLoneToFocused(target, text);
-      return;
-    }
-
     pendingPaste = { kind: 'lone', value: text };
     renderKeys();
   }
