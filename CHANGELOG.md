@@ -4,6 +4,8 @@ All notable user-facing changes are listed here. Versioning is [Epoch SemVer](do
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-15
+
 ### Added
 
 - `sopsdeck init` discovers dotenv files, guides identity backup, and initializes a project from the terminal.

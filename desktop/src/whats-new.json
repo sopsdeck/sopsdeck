@@ -1,15 +1,20 @@
 {
-  "version": "0.3.2",
-  "heading": "0.3.2",
-  "date": "2026-11-22",
+  "version": "0.4.0",
+  "heading": "0.4.0",
+  "date": "2026-12-15",
   "notes": [
     {
-      "text": "Project initialization makes fully encrypted managed files committable when Git ignores them and warns when ignore rules still block them. Keep these files encrypted before committing.",
+      "text": "`sopsdeck init` discovers dotenv files, guides identity backup, and initializes a project from the terminal.",
+      "type": "feature",
+      "platforms": []
+    },
+    {
+      "text": "Pasting a multi-line value such as a PEM private key keeps it whole instead of reading base64 lines as `KEY=value` pairs; pasting into a value field always fills that field.",
       "type": "bugfix",
       "platforms": []
     },
     {
-      "text": "`get`, `set`, and `run` use the project's only managed dotenv file by default, or the root `.env` when several are managed.",
+      "text": "`set KEY VALUE` uses the project’s default dotenv file instead of passing the command to upstream SOPS.",
       "type": "bugfix",
       "platforms": []
     }
