@@ -36,3 +36,10 @@ test('parseGitIdentity reads recipient names and email addresses', () => {
   });
   expect(parseGitIdentity('Bob')).toEqual({ name: 'Bob', email: '' });
 });
+
+test('parsePastePayload keeps a multi-line PEM value whole', () => {
+  const pem =
+    '-----BEGIN RSA PRIVATE KEY-----\nMIIEabc\nXdgdbBwbbvt+Q=\n-----END RSA PRIVATE KEY-----\n';
+  expect(() => parsePastePayload(pem)).toThrow('lone paste value requires KEY');
+  expect(parsePastePayload(pem, 'KEY')).toEqual({ KEY: pem });
+});

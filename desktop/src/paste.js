@@ -63,15 +63,18 @@ export function parseGitIdentity(text) {
   return { name: raw, email: '' };
 }
 
+// Every meaningful line must be KEY=value, so multi-line values (PEM keys with
+// base64 `=` padding) are not mistaken for dotenv.
 function looksDotenv(text) {
+  let found = false;
   for (const line of text.split('\n')) {
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith('#')) continue;
-    const eq = trimmed.indexOf('=');
-    if (eq > 0) return true;
+    if (!/^[A-Za-z_][\w.-]*=/u.test(trimmed)) return false;
+    found = true;
   }
 
-  return false;
+  return found;
 }
 
 function dotenvMap(text) {
